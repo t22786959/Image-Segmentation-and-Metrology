@@ -46,27 +46,35 @@
 
 ### 📌 測量方法與公式
 
-所有測量均使用**像素距離 (Pixel Distance)**，計算兩個偵測到的關鍵點 (眼睛) 之間的歐氏距離。
+所有測量均使用**像素距離 (Pixel Distance)**，計算兩個偵測到的關鍵點 (眼睛) 之間的歐幾里得距離。
 
 #### 1. 雙眼距離 (Binocular Distance)
 
 這是每隻動物**左眼**和**右眼**之間的像素距離。
 
-* **公式**：歐幾里得距離 (Euclidean Distance)
-    $$
-    d_{\text{binocular}} = \sqrt{(x_{R} - x_{L})^2 + (y_{R} - y_{L})^2}
-    $$
-    其中 $(x_{L}, y_{L})$ 和 $(x_{R}, y_{R})$ 分別為左眼和右眼的像素座標。
+**公式**：歐幾里得距離 
+
+$$
+d_{\text{binocular}} = \sqrt{(x_R - x_L)^2 + (y_R - y_L)^2}
+$$
+
+其中：
+- $(x_L, y_L)$：左眼座標
+- $(x_R, y_R)$：右眼座標
 
 #### 2. 動物間距離 (Inter-Animal Distance)
 
 這是任意兩隻動物 $\text{Animal}_i$ 和 $\text{Animal}_j$ 的**右眼**之間的像素距離。
 
-* **公式**：歐幾里得距離 (Euclidean Distance)
-    $$
-    d_{\text{inter}} = \sqrt{(x_{R,j} - x_{R,i})^2 + (y_{R,j} - y_{R,i})^2}
-    $$
-    其中 $(x_{R,i}, y_{R,i})$ 和 $(x_{R,j}, y_{R,j})$ 分別為 $\text{Animal}_i$ 和 $\text{Animal}_j$ 右眼的像素座標。
+**公式**：歐幾里得距離 
+
+$$
+d_{\text{inter}} = \sqrt{(x_{R,j} - x_{R,i})^2 + (y_{R,j} - y_{R,i})^2}
+$$
+
+其中：
+- $(x_{R,i}, y_{R,i})$：動物 i 的右眼座標
+- $(x_{R,j}, y_{R,j})$：動物 j 的右眼座標
 
 ### 📌 驗證機制 
 
